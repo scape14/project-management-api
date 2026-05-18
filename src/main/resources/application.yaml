@@ -1,0 +1,28 @@
+spring:
+  application:
+    name: project-management-api
+  datasource:
+    url: jdbc:postgresql://localhost:5432/portfolio_db
+    username: postgres
+    password: postgres
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+server:
+  port: 8080
+# URL da API mock de membros (o ClienteApiMembro chama daqui)
+api-membro:
+  url-base: http://localhost:8080/api/externo/membros
+springdoc:
+  api-docs:
+    path: /api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+  packages-to-scan: com.portfolio.controller
+logging:
+  level:
+    com.gestorportfolio: INFO
