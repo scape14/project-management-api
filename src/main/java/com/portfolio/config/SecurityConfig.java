@@ -16,17 +16,17 @@ import org.springframework.security.web.SecurityFilterChain;
 @EnableWebSecurity
 public class SecurityConfig {
 
-    @Bean
-    public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
-        http
-            .authorizeHttpRequests(auth -> auth
-                .requestMatchers("/swagger-ui/**", "/swagger-ui.html", "/api-docs/**", "/api/externo/**").permitAll()
-                .anyRequest().authenticated()
-            )
-            .httpBasic(org.springframework.security.config.Customizer.withDefaults())
-            .csrf(org.springframework.security.config.Customizer.withDefaults());
-        return http.build();
-    }
+	@Bean
+	public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
+	    http
+	        .csrf(csrf -> csrf.disable())
+	        .authorizeHttpRequests(auth -> auth
+	            .requestMatchers("/swagger-ui/**", "/swagger-ui.html", "/api-docs/**", "/api/externo/**").permitAll()
+	            .anyRequest().authenticated()
+	        )
+	        .httpBasic(org.springframework.security.config.Customizer.withDefaults());
+	    return http.build();
+	}
 
     @Bean
     public UserDetailsService userDetailsService() {

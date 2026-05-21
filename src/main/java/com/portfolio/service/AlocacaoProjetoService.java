@@ -24,6 +24,9 @@ public class AlocacaoProjetoService {
 
     public void substituirAlocacoes(Projeto projeto, List<Long> idsMembros) {
         validarQuantidadeMembros(idsMembros);
+        if (projeto.getAlocacoes() == null) {
+            throw new IllegalStateException("A lista de alocações do projeto deve estar inicializada.");
+        }
         projeto.getAlocacoes().clear();
         for (Long idMembro : idsMembros) {
             adicionarAlocacao(projeto, idMembro, true);
@@ -90,9 +93,12 @@ public class AlocacaoProjetoService {
                 List.of(StatusProjetoEnum.ENCERRADO, StatusProjetoEnum.CANCELADO)
         );
 
-        boolean jaNoProjeto = projetoRepositorio.findById(idProjetoAtual)
-                .map(p -> p.getAlocacoes().stream().anyMatch(a -> a.getIdMembro().equals(idMembro)))
-                .orElse(false);
+        boolean jaNoProjeto = false;
+        if (idProjetoAtual != null) {
+            jaNoProjeto = projetoRepositorio.findById(idProjetoAtual)
+                    .map(p -> p.getAlocacoes().stream().anyMatch(a -> a.getIdMembro().equals(idMembro)))
+                    .orElse(false);
+        }
 
         if (!jaNoProjeto && quantidadeAtiva >= MAXIMO_PROJETOS_ATIVOS_POR_MEMBRO) {
             throw new NegocioException("Membro ja esta alocado em 3 projetos ativos");
